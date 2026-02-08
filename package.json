@@ -1,0 +1,27 @@
+{
+  "name": "easygarde-instructor",
+  "version": "1.0.0",
+  "description": "EasyGrade Instructor Dashboard - React",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --port 8000",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "grading",
+    "assignments",
+    "instructor"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "vite": "^5.0.0"
+  }
+}

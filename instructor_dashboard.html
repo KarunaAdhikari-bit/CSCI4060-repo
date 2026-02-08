@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyGrade - Instructor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="container topbar-content">
+            <div class="topbar-left">
+                <h1 class="logo">📊 EasyGrade Instructor</h1>
+            </div>
+            <div class="topbar-right">
+                <button id="themeBtn" class="theme-btn">🌙</button>
+                <div class="user-menu">
+                    <button class="user-btn">👤 Dr. Smith</button>
+                    <div class="dropdown">
+                        <a href="#profile">Profile Settings</a>
+                        <a href="#password">Change Password</a>
+                        <a href="#logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    📈 Dashboard
+                </a>
+                <a href="#classes" class="nav-item" data-section="classes">
+                    🏫 Classes
+                </a>
+                <a href="#assignments" class="nav-item" data-section="assignments">
+                    📝 Assignments
+                </a>
+                <a href="#grading" class="nav-item" data-section="grading">
+                    ✅ Grading
+                </a>
+                <a href="#rubrics" class="nav-item" data-section="rubrics">
+                    📋 Rubrics
+                </a>
+                <a href="#reports" class="nav-item" data-section="reports">
+                    📊 Reports
+                </a>
+                <a href="#ai-tools" class="nav-item" data-section="ai-tools">
+                    🤖 AI Tools
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    ⚙️ Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Welcome Back, Dr. Smith!</h2>
+                    <p class="muted">Here's your teaching overview</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏫</div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Active Classes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Total Assignments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>87</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>64%</h3>
+                            <p>Avg Submission Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>📋 Pending Grades</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span>CS101 - Assignment 3</span>
+                                <span class="badge">23 Pending</span>
+                            </div>
+                            <div class="activity-item">
+                                <span>CS202 - Lab 5</span>
+                                <span class="badge">15 Pending</span>
+                            </div>
+                            <div class="activity-item">
+                                <span>CS303 - Midterm Project</span>
+                                <span class="badge">8 Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🚀 Recent Assignments</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span>Binary Tree Implementation</span>
+                                <span class="badge time">2 hours ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span>Web Scraping Project</span>
+                                <span class="badge time">1 day ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <span>Database Design</span>
+                                <span class="badge time">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Classes Section -->
+            <section id="classes" class="section">
+                <div class="section-header">
+                    <h2>Classes Management</h2>
+                    <button class="btn btn-primary" id="createClassBtn">+ New Class</button>
+                </div>
+
+                <div class="classes-grid">
+                    <div class="class-card">
+                        <h3>CS101: Introduction to Programming</h3>
+                        <div class="class-meta">
+                            <span>📚 Semester: Spring 2026</span>
+                            <span>👥 29 Students</span>
+                        </div>
+                        <div class="class-actions">
+                            <button class="btn-small">View Students</button>
+                            <button class="btn-small">View Assignments</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <h3>CS202: Data Structures</h3>
+                        <div class="class-meta">
+                            <span>📚 Semester: Spring 2026</span>
+                            <span>👥 35 Students</span>
+                        </div>
+                        <div class="class-actions">
+                            <button class="btn-small">View Students</button>
+                            <button class="btn-small">View Assignments</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <h3>CS303: Web Development</h3>
+                        <div class="class-meta">
+                            <span>📚 Semester: Spring 2026</span>
+                            <span>👥 23 Students</span>
+                        </div>
+                        <div class="class-actions">
+                            <button class="btn-small">View Students</button>
+                            <button class="btn-small">View Assignments</button>
+                            <button class="btn-small">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments" class="section">
+                <div class="section-header">
+                    <h2>Assignment Management</h2>
+                    <button class="btn btn-primary" id="createAssignmentBtn">+ Create Assignment</button>
+                </div>
+
+                <div class="filters">
+                    <select id="classFilter">
+                        <option value="">All Classes</option>
+                        <option value="cs101">CS101</option>
+                        <option value="cs202">CS202</option>
+                        <option value="cs303">CS303</option>
+                    </select>
+                    <select id="languageFilter">
+                        <option value="">All Languages</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="drafts">Drafts</option>
+                        <option value="active">Active</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+
+                <div class="assignments-table">
+                    <div class="table-header">
+                        <div class="col col-title">Assignment</div>
+                        <div class="col col-class">Class</div>
+                        <div class="col col-language">Language</div>
+                        <div class="col col-deadline">Deadline</div>
+                        <div class="col col-status">Status</div>
+                        <div class="col col-actions">Actions</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-title"><strong>Binary Search Tree</strong></div>
+                        <div class="col col-class">CS202</div>
+                        <div class="col col-language">🐍 Python</div>
+                        <div class="col col-deadline">Feb 15, 2026</div>
+                        <div class="col col-status"><span class="status active">Active</span></div>
+                        <div class="col col-actions">
+                            <button class="btn-action">Edit</button>
+                            <button class="btn-action">View</button>
+                        </div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-title"><strong>Web API Project</strong></div>
+                        <div class="col col-class">CS303</div>
+                        <div class="col col-language">☕ Java</div>
+                        <div class="col col-deadline">Feb 20, 2026</div>
+                        <div class="col col-status"><span class="status active">Active</span></div>
+                        <div class="col col-actions">
+                            <button class="btn-action">Edit</button>
+                            <button class="btn-action">View</button>
+                        </div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-title"><strong>Sorting Algorithms</strong></div>
+                        <div class="col col-class">CS101</div>
+                        <div class="col col-language">🐍 Python</div>
+                        <div class="col col-deadline">Feb 10, 2026</div>
+                        <div class="col col-status"><span class="status closed">Closed</span></div>
+                        <div class="col col-actions">
+                            <button class="btn-action">View</button>
+                            <button class="btn-action">Archive</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grading Section -->
+            <section id="grading" class="section">
+                <div class="section-header">
+                    <h2>Grading Center</h2>
+                    <select id="assignmentSelect">
+                        <option value="">Select an assignment...</option>
+                        <option value="bst">Binary Search Tree (CS202)</option>
+                        <option value="api">Web API Project (CS303)</option>
+                        <option value="sort">Sorting Algorithms (CS101)</option>
+                    </select>
+                </div>
+
+                <div class="grading-container">
+                    <div class="submissions-list">
+                        <h3>📤 Submissions</h3>
+                        <div class="submission-item">
+                            <div class="submission-header">
+                                <span><strong>John Doe</strong> - CS202</span>
+                                <span class="status">⏳ Submitted</span>
+                            </div>
+                            <div class="submission-details muted tiny">
+                                Submitted: Feb 8, 2026 10:30 AM | Test Results: 8/10 passed
+                            </div>
+                            <div class="submission-actions">
+                                <button class="btn-small">Review Code</button>
+                                <button class="btn-small">Run Tests</button>
+                                <button class="btn-small">Grade</button>
+                            </div>
+                        </div>
+
+                        <div class="submission-item">
+                            <div class="submission-header">
+                                <span><strong>Jane Smith</strong> - CS202</span>
+                                <span class="status graded">✅ Graded</span>
+                            </div>
+                            <div class="submission-details muted tiny">
+                                Submitted: Feb 7, 2026 11:45 PM | Grade: 95/100
+                            </div>
+                            <div class="submission-actions">
+                                <button class="btn-small">View Grade</button>
+                                <button class="btn-small">Edit Grade</button>
+                            </div>
+                        </div>
+
+                        <div class="submission-item">
+                            <div class="submission-header">
+                                <span><strong>Bob Johnson</strong> - CS202</span>
+                                <span class="status pending">⏳ Pending</span>
+                            </div>
+                            <div class="submission-details muted tiny">
+                                Not Submitted | Due: Feb 15, 2026
+                            </div>
+                            <div class="submission-actions">
+                                <button class="btn-small">Send Reminder</button>
+                                <button class="btn-small">Mark Late</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grading-panel">
+                        <h3>⭐ Grading Panel</h3>
+                        <div class="grade-form">
+                            <div class="form-group">
+                                <label>Student: <strong>John Doe</strong></label>
+                            </div>
+                            <div class="form-group">
+                                <label for="score">Score</label>
+                                <input type="number" id="score" min="0" max="100" value="85" class="input">
+                                <span class="help-text">/100</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedback">Feedback</label>
+                                <textarea id="feedback" class="input-textarea" placeholder="Provide constructive feedback...">Great implementation! Consider optimizing the space complexity.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox"> Include rubric feedback
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;">Save Grade</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rubrics Section -->
+            <section id="rubrics" class="section">
+                <div class="section-header">
+                    <h2>Rubric Management</h2>
+                    <button class="btn btn-primary" id="createRubricBtn">+ Create Rubric</button>
+                </div>
+
+                <div class="rubrics-list">
+                    <div class="rubric-card">
+                        <h3>Algorithm Efficiency Rubric</h3>
+                        <p class="muted tiny">For data structures assignments</p>
+                        <div class="rubric-criteria">
+                            <div class="criteria-item">
+                                <span><strong>Correctness</strong></span>
+                                <span class="weight">40%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>Code Quality</strong></span>
+                                <span class="weight">30%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>Documentation</strong></span>
+                                <span class="weight">20%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>Efficiency</strong></span>
+                                <span class="weight">10%</span>
+                            </div>
+                        </div>
+                        <div class="rubric-actions">
+                            <button class="btn-small">Edit</button>
+                            <button class="btn-small">Duplicate</button>
+                            <button class="btn-small">Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="rubric-card">
+                        <h3>Web Development Rubric</h3>
+                        <p class="muted tiny">For web development projects</p>
+                        <div class="rubric-criteria">
+                            <div class="criteria-item">
+                                <span><strong>Functionality</strong></span>
+                                <span class="weight">35%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>UI/UX Design</strong></span>
+                                <span class="weight">25%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>Code Standards</strong></span>
+                                <span class="weight">25%</span>
+                            </div>
+                            <div class="criteria-item">
+                                <span><strong>Testing</strong></span>
+                                <span class="weight">15%</span>
+                            </div>
+                        </div>
+                        <div class="rubric-actions">
+                            <button class="btn-small">Edit</button>
+                            <button class="btn-small">Duplicate</button>
+                            <button class="btn-small">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+
+                <div class="report-options">
+                    <div class="card">
+                        <h3>📊 Class Performance Report</h3>
+                        <p class="muted">View aggregate statistics for a class</p>
+                        <select class="input">
+                            <option>Select a class...</option>
+                            <option>CS101: Introduction to Programming</option>
+                            <option>CS202: Data Structures</option>
+                            <option>CS303: Web Development</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Generate Report</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>👤 Student Performance Report</h3>
+                        <p class="muted">Detailed individual student progress</p>
+                        <select class="input">
+                            <option>Select a student...</option>
+                            <option>John Doe</option>
+                            <option>Jane Smith</option>
+                            <option>Bob Johnson</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Generate Report</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>📈 Assignment Analytics</h3>
+                        <p class="muted">Compare grades across assignments</p>
+                        <select class="input">
+                            <option>Select an assignment...</option>
+                            <option>Binary Search Tree</option>
+                            <option>Web API Project</option>
+                            <option>Sorting Algorithms</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Generate Report</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>📥 Canvas Upload</h3>
+                        <p class="muted">Export grades to Canvas LMS</p>
+                        <select class="input">
+                            <option>Select a class...</option>
+                            <option>CS101: Introduction to Programming</option>
+                            <option>CS202: Data Structures</option>
+                            <option>CS303: Web Development</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sync to Canvas</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Tools Section -->
+            <section id="ai-tools" class="section">
+                <div class="section-header">
+                    <h2>🤖 AI-Powered Tools</h2>
+                    <p class="muted">Leverage AI for plagiarism detection and code analysis</p>
+                </div>
+
+                <div class="ai-tools-grid">
+                    <div class="card">
+                        <h3>🔍 Plagiarism Detection</h3>
+                        <p class="muted">Detect if code is copied from external sources</p>
+                        <select class="input">
+                            <option>Select an assignment...</option>
+                            <option>Binary Search Tree</option>
+                            <option>Web API Project</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Scan for Plagiarism</button>
+                        <div class="ai-results" style="display: none; margin-top: 1rem;">
+                            <div class="result-item">John Doe - 12% similarity</div>
+                            <div class="result-item">Jane Smith - 5% similarity</div>
+                            <div class="result-item">Bob Johnson - 78% similarity ⚠️</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🤖 AI Code Detection</h3>
+                        <p class="muted">Identify code generated by AI models</p>
+                        <select class="input">
+                            <option>Select an assignment...</option>
+                            <option>Binary Search Tree</option>
+                            <option>Web API Project</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Analyze for AI Content</button>
+                        <div class="ai-results" style="display: none; margin-top: 1rem;">
+                            <div class="result-item">John Doe - 8% AI content</div>
+                            <div class="result-item">Jane Smith - 15% AI content ⚠️</div>
+                            <div class="result-item">Bob Johnson - 92% AI content 🚨</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📝 Code Review Assistant</h3>
+                        <p class="muted">Get AI suggestions for code improvements</p>
+                        <p class="muted tiny">Reviews up to 10 submissions per month</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Request AI Review</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>💡 Feedback Generator</h3>
+                        <p class="muted">Generate personalized feedback using AI</p>
+                        <p class="muted tiny">Based on code patterns and common errors</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Generate Feedback</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2>Settings & Preferences</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <h3>👤 Profile Settings</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="input" value="Dr. John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="input" value="j.smith@university.edu">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" class="input" value="Computer Science">
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>🔐 Security</h3>
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" class="input">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" class="input">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="input">
+                        </div>
+                        <button class="btn btn-primary">Update Password</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>⚙️ Preferences</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" checked> Email notifications for submissions
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" checked> Email notifications for plagiarism alerts
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox"> Weekly performance summary
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone">Timezone</label>
+                            <select class="input" id="timezone">
+                                <option>Eastern Time (ET)</option>
+                                <option>Central Time (CT)</option>
+                                <option>Mountain Time (MT)</option>
+                                <option>Pacific Time (PT)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Save Preferences</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>🗑️ Danger Zone</h3>
+                        <p class="muted tiny">Be careful with these options</p>
+                        <button class="btn btn-danger">Clear All Data</button>
+                        <button class="btn btn-danger">Deactivate Account</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Create Assignment -->
+    <div id="createAssignmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Assignment</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Assignment Title</label>
+                    <input type="text" class="input" placeholder="e.g., Binary Search Tree">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="input-textarea" placeholder="Detailed assignment description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Select Class</label>
+                    <select class="input">
+                        <option>CS101: Introduction to Programming</option>
+                        <option>CS202: Data Structures</option>
+                        <option>CS303: Web Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Programming Language</label>
+                    <select class="input">
+                        <option>Python</option>
+                        <option>Java</option>
+                        <option>C++</option>
+                        <option>JavaScript</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="date" class="input">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked> Create public test cases
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked> Create private test cases
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn">Cancel</button>
+                <button class="btn btn-primary">Create Assignment</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="instructor_dashboard.js"></script>
+</body>
+</html>
