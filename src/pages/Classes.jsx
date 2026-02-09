@@ -1,12 +1,39 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Modal from '../components/Modal'
 
 function Classes({ showNotification }) {
-  const [classes, setClasses] = useState([
+  const defaultClasses = [
     { id: 1, name: 'CS101: Introduction to Programming', semester: 'Spring 2026', students: 29 },
     { id: 2, name: 'CS202: Data Structures', semester: 'Spring 2026', students: 35 },
     { id: 3, name: 'CS303: Web Development', semester: 'Spring 2026', students: 23 },
-  ])
+    { id: 4, name: 'CS210: Discrete Mathematics', semester: 'Spring 2026', students: 41 },
+    { id: 5, name: 'CS240: Computer Organization', semester: 'Spring 2026', students: 32 },
+    { id: 6, name: 'CS260: Algorithms', semester: 'Spring 2026', students: 28 },
+    { id: 7, name: 'CS315: Operating Systems', semester: 'Spring 2026', students: 26 },
+    { id: 8, name: 'CS330: Databases', semester: 'Spring 2026', students: 30 },
+    { id: 9, name: 'CS350: Software Engineering', semester: 'Spring 2026', students: 24 },
+    { id: 10, name: 'CS360: Computer Networks', semester: 'Spring 2026', students: 27 },
+  ]
+
+  const mergeClasses = (baseClasses, savedClasses) => {
+    const merged = new Map()
+    baseClasses.forEach(item => merged.set(item.name, item))
+    savedClasses.forEach(item => merged.set(item.name, item))
+    return Array.from(merged.values())
+  }
+
+  const [classes, setClasses] = useState(() => {
+    const saved = localStorage.getItem('classes')
+    if (!saved) return defaultClasses
+
+    try {
+      const parsed = JSON.parse(saved)
+      if (!Array.isArray(parsed) || parsed.length === 0) return defaultClasses
+      return mergeClasses(defaultClasses, parsed)
+    } catch (error) {
+      return defaultClasses
+    }
+  })
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [newClass, setNewClass] = useState({
@@ -36,12 +63,18 @@ function Classes({ showNotification }) {
     setNewClass({ name: '', semester: 'Spring 2026', students: 0 })
     setIsModalOpen(false)
     showNotification(`✅ Class "${classToAdd.name}" added successfully!`)
+    window.dispatchEvent(new Event('classesUpdated'))
   }
 
   const handleRemoveClass = (classId, className) => {
     setClasses(classes.filter(c => c.id !== classId))
     showNotification(`🗑️ Class "${className}" removed successfully!`)
+    window.dispatchEvent(new Event('classesUpdated'))
   }
+
+  useEffect(() => {
+    localStorage.setItem('classes', JSON.stringify(classes))
+  }, [classes])
 
   return (
     <section className="section active">

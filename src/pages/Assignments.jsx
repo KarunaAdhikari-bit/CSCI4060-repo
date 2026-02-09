@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Modal from '../components/Modal'
 
 function Assignments({ showNotification }) {
@@ -6,6 +6,46 @@ function Assignments({ showNotification }) {
   const [languageFilter, setLanguageFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   
+  const defaultClasses = [
+    { id: 1, name: 'CS101: Introduction to Programming', semester: 'Spring 2026', students: 29 },
+    { id: 2, name: 'CS202: Data Structures', semester: 'Spring 2026', students: 35 },
+    { id: 3, name: 'CS303: Web Development', semester: 'Spring 2026', students: 23 },
+    { id: 4, name: 'CS210: Discrete Mathematics', semester: 'Spring 2026', students: 41 },
+    { id: 5, name: 'CS240: Computer Organization', semester: 'Spring 2026', students: 32 },
+    { id: 6, name: 'CS260: Algorithms', semester: 'Spring 2026', students: 28 },
+    { id: 7, name: 'CS315: Operating Systems', semester: 'Spring 2026', students: 26 },
+    { id: 8, name: 'CS330: Databases', semester: 'Spring 2026', students: 30 },
+    { id: 9, name: 'CS350: Software Engineering', semester: 'Spring 2026', students: 24 },
+    { id: 10, name: 'CS360: Computer Networks', semester: 'Spring 2026', students: 27 },
+  ]
+
+  const mergeClasses = (baseClasses, savedClasses) => {
+    const merged = new Map()
+    baseClasses.forEach(item => merged.set(item.name, item))
+    savedClasses.forEach(item => merged.set(item.name, item))
+    return Array.from(merged.values())
+  }
+
+  const [availableClasses, setAvailableClasses] = useState(() => {
+    const saved = localStorage.getItem('classes')
+    if (!saved) return defaultClasses
+
+    try {
+      const parsed = JSON.parse(saved)
+      if (!Array.isArray(parsed) || parsed.length === 0) return defaultClasses
+      return mergeClasses(defaultClasses, parsed)
+    } catch (error) {
+      return defaultClasses
+    }
+  })
+
+  const classOptions = useMemo(() => {
+    return availableClasses.map(cls => {
+      const code = cls.name.split(':')[0].trim()
+      return { code, label: cls.name }
+    })
+  }, [availableClasses])
+
   const [assignments, setAssignments] = useState([
     { id: 1, title: 'Binary Search Tree', class: 'CS202', language: '🐍 Python', deadline: 'Feb 15, 2026', status: 'Active' },
     { id: 2, title: 'Web API Project', class: 'CS303', language: '☕ Java', deadline: 'Feb 20, 2026', status: 'Active' },
@@ -15,7 +55,7 @@ function Assignments({ showNotification }) {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [newAssignment, setNewAssignment] = useState({
     title: '',
-    class: 'CS101',
+    class: classOptions[0]?.code || 'CS101',
     language: 'python',
     deadline: '',
     status: 'Active'
@@ -46,7 +86,7 @@ function Assignments({ showNotification }) {
     setAssignments([...assignments, assignmentToAdd])
     setNewAssignment({
       title: '',
-      class: 'CS101',
+      class: classOptions[0]?.code || 'CS101',
       language: 'python',
       deadline: '',
       status: 'Active'
@@ -68,6 +108,43 @@ function Assignments({ showNotification }) {
     )
   })
 
+  useEffect(() => {
+    const handleClassesUpdated = () => {
+      const saved = localStorage.getItem('classes')
+      if (!saved) {
+        setAvailableClasses(defaultClasses)
+        return
+      }
+
+      try {
+        const parsed = JSON.parse(saved)
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          setAvailableClasses(defaultClasses)
+          return
+        }
+        setAvailableClasses(mergeClasses(defaultClasses, parsed))
+      } catch (error) {
+        setAvailableClasses(defaultClasses)
+      }
+    }
+
+    window.addEventListener('classesUpdated', handleClassesUpdated)
+    window.addEventListener('storage', handleClassesUpdated)
+
+    return () => {
+      window.removeEventListener('classesUpdated', handleClassesUpdated)
+      window.removeEventListener('storage', handleClassesUpdated)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (classOptions.length === 0) return
+    const exists = classOptions.some(option => option.code === newAssignment.class)
+    if (!exists) {
+      setNewAssignment(prev => ({ ...prev, class: classOptions[0].code }))
+    }
+  }, [classOptions, newAssignment.class])
+
   return (
     <section className="section active">
       <div className="section-header">
@@ -86,9 +163,9 @@ function Assignments({ showNotification }) {
           onChange={(e) => setClassFilter(e.target.value)}
         >
           <option value="">All Classes</option>
-          <option value="cs101">CS101</option>
-          <option value="cs202">CS202</option>
-          <option value="cs303">CS303</option>
+          {classOptions.map(option => (
+            <option key={option.code} value={option.code}>{option.code}</option>
+          ))}
         </select>
         <select 
           value={languageFilter} 
@@ -197,9 +274,9 @@ function Assignments({ showNotification }) {
             value={newAssignment.class}
             onChange={(e) => setNewAssignment({...newAssignment, class: e.target.value})}
           >
-            <option value="CS101">CS101: Introduction to Programming</option>
-            <option value="CS202">CS202: Data Structures</option>
-            <option value="CS303">CS303: Web Development</option>
+            {classOptions.map(option => (
+              <option key={option.code} value={option.code}>{option.label}</option>
+            ))}
           </select>
         </div>
         <div className="form-group">
