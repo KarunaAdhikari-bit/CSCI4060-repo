@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import Modal from '../components/Modal'
 
 function Classes({ showNotification }) {
   const [classes, setClasses] = useState([
@@ -7,8 +8,39 @@ function Classes({ showNotification }) {
     { id: 3, name: 'CS303: Web Development', semester: 'Spring 2026', students: 23 },
   ])
 
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [newClass, setNewClass] = useState({
+    name: '',
+    semester: 'Spring 2026',
+    students: 0
+  })
+
   const handleAction = (action, className) => {
     showNotification(`→ ${action} - ${className}`)
+  }
+
+  const handleAddClass = () => {
+    if (!newClass.name.trim()) {
+      showNotification('⚠️ Please enter a class name')
+      return
+    }
+
+    const classToAdd = {
+      id: Math.max(...classes.map(c => c.id), 0) + 1,
+      name: newClass.name,
+      semester: newClass.semester,
+      students: parseInt(newClass.students) || 0
+    }
+
+    setClasses([...classes, classToAdd])
+    setNewClass({ name: '', semester: 'Spring 2026', students: 0 })
+    setIsModalOpen(false)
+    showNotification(`✅ Class "${classToAdd.name}" added successfully!`)
+  }
+
+  const handleRemoveClass = (classId, className) => {
+    setClasses(classes.filter(c => c.id !== classId))
+    showNotification(`🗑️ Class "${className}" removed successfully!`)
   }
 
   return (
@@ -17,7 +49,7 @@ function Classes({ showNotification }) {
         <h2>Classes Management</h2>
         <button 
           className="btn btn-primary"
-          onClick={() => showNotification('📝 Class creation form')}
+          onClick={() => setIsModalOpen(true)}
         >
           + New Class
         </button>
@@ -50,10 +82,77 @@ function Classes({ showNotification }) {
               >
                 Edit
               </button>
+              <button 
+                className="btn-small"
+                style={{ color: 'rgba(239,68,68,.9)', borderColor: 'rgba(239,68,68,.3)' }}
+                onClick={() => handleRemoveClass(classItem.id, classItem.name)}
+              >
+                🗑️ Delete
+              </button>
             </div>
           </div>
         ))}
       </div>
+
+      <Modal
+        isOpen={isModalOpen}
+        title="Create New Class"
+        onClose={() => setIsModalOpen(false)}
+        footerButtons={
+          <>
+            <button 
+              className="btn btn-secondary" 
+              onClick={() => setIsModalOpen(false)}
+            >
+              Cancel
+            </button>
+            <button 
+              className="btn btn-primary"
+              onClick={handleAddClass}
+            >
+              Create Class
+            </button>
+          </>
+        }
+      >
+        <div className="form-group">
+          <label htmlFor="className">Class Name</label>
+          <input 
+            type="text" 
+            id="className"
+            className="input" 
+            placeholder="e.g., CS101: Intro to Programming"
+            value={newClass.name}
+            onChange={(e) => setNewClass({...newClass, name: e.target.value})}
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="semester">Semester</label>
+          <select 
+            id="semester"
+            className="input"
+            value={newClass.semester}
+            onChange={(e) => setNewClass({...newClass, semester: e.target.value})}
+          >
+            <option>Spring 2026</option>
+            <option>Fall 2025</option>
+            <option>Summer 2025</option>
+            <option>Winter 2025</option>
+          </select>
+        </div>
+        <div className="form-group">
+          <label htmlFor="studentCount">Number of Students</label>
+          <input 
+            type="number" 
+            id="studentCount"
+            className="input" 
+            placeholder="Enter number of students"
+            value={newClass.students}
+            onChange={(e) => setNewClass({...newClass, students: e.target.value})}
+            min="0"
+          />
+        </div>
+      </Modal>
     </section>
   )
 }
